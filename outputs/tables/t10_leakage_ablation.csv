@@ -1,0 +1,4 @@
+variant,R2,RMSE,MAE
+Honest model (listing attributes only),0.8617,0.32569,0.241
++ last-90-day average rate (LEAKY),0.97576,0.13636,0.08778
++ RevPAR = rate × occupancy (LEAKY),0.89025,0.29014,0.21577

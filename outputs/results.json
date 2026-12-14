@@ -1,0 +1,683 @@
+{
+  "rows_dropped_corrupt_target": 4,
+  "raw_rows": 47958,
+  "n_cities": 172,
+  "n_countries": 65,
+  "raw_cols": 69,
+  "join_match_rate": 0.9968725240815646,
+  "rows_dropped_shifted_other": 4,
+  "audit": {
+    "exact duplicate rows": 0,
+    "rows with impossible cancellation_policy (column-shifted)": 6,
+    "rows with an invalid room_type / region (more column-shifted rows)": 4,
+    "rating_overall outside [0,5]": 0,
+    "bedrooms < 0 or > 20": 2,
+    "target <= 0": 0,
+    "target missing": 0,
+    "unique hosts (privacy exposure)": 31358
+  },
+  "target_skew_raw": 7.526613494515184,
+  "target_skew_log": 0.2649902024110971,
+  "target_median": 94.2,
+  "target_mean": 144.37757502450418,
+  "kruskal_region_eta2": 0.19394249880727993,
+  "top_corr": {
+    "guests": 0.482,
+    "bedrooms": 0.462,
+    "baths": 0.453,
+    "cleaning_fee": 0.441,
+    "beds": 0.432,
+    "photos_count": 0.23,
+    "city_population": 0.221,
+    "extra_guest_fee": 0.193
+  },
+  "outliers": {
+    "iqr15": 292,
+    "iqr3_upper": 0,
+    "z3": 185
+  },
+  "rows_dropped_bad": 6,
+  "rows_dropped_target": 0,
+  "n_model_rows": 47951,
+  "n_raw_inputs": 39,
+  "n_leak_cols": 28,
+  "n_train": 38360,
+  "n_test": 9591,
+  "vif_max": 5.974141770945146,
+  "vif_top": {
+    "rating_overall": 5.97,
+    "rating_accuracy": 4.08,
+    "guests": 3.67,
+    "rating_value": 3.59
+  },
+  "cv_baseline": {
+    "Dummy (median)": {
+      "RMSE": 0.8646,
+      "MAE": 0.6963,
+      "R2": -0.0007,
+      "overfit_gap": 0.0003
+    },
+    "Linear Regression": {
+      "RMSE": 0.3963,
+      "MAE": 0.2995,
+      "R2": 0.7898,
+      "overfit_gap": 0.0029
+    },
+    "Ridge": {
+      "RMSE": 0.3963,
+      "MAE": 0.2994,
+      "R2": 0.7898,
+      "overfit_gap": 0.0029
+    },
+    "SVR (RBF)": {
+      "RMSE": 0.3844,
+      "MAE": 0.2851,
+      "R2": 0.8011,
+      "overfit_gap": 0.1519
+    },
+    "Random Forest": {
+      "RMSE": 0.3636,
+      "MAE": 0.2698,
+      "R2": 0.823,
+      "overfit_gap": 0.1039
+    },
+    "HistGradientBoosting": {
+      "RMSE": 0.3504,
+      "MAE": 0.2639,
+      "R2": 0.8357,
+      "overfit_gap": 0.0271
+    }
+  },
+  "n_features_after_prep": 118,
+  "feature_selection": {
+    "All features": {
+      "n_features": 118,
+      "RMSE": 0.3512,
+      "MAE": 0.2636,
+      "R2": 0.8349
+    },
+    "RFE-Ridge optimum (k=118)": {
+      "n_features": 118,
+      "RMSE": 0.3512,
+      "MAE": 0.2636,
+      "R2": 0.8349
+    },
+    "RFE-Ridge compact (k=70)": {
+      "n_features": 70,
+      "RMSE": 0.4106,
+      "MAE": 0.3143,
+      "R2": 0.7743
+    },
+    "RFE-RandomForest (k=70)": {
+      "n_features": 70,
+      "RMSE": 0.3529,
+      "MAE": 0.2651,
+      "R2": 0.8333
+    },
+    "Mutual-information top-70": {
+      "n_features": 70,
+      "RMSE": 0.3517,
+      "MAE": 0.2642,
+      "R2": 0.8344
+    },
+    "Top-20 by MI": {
+      "n_features": 20,
+      "RMSE": 0.4027,
+      "MAE": 0.3053,
+      "R2": 0.7829
+    }
+  },
+  "k_opt": 118,
+  "k_compact": 70,
+  "n_curve": {
+    "n_features": [
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      67,
+      70,
+      73,
+      76,
+      79,
+      82,
+      85,
+      88,
+      91,
+      94,
+      97,
+      100,
+      103,
+      106,
+      109,
+      112,
+      115,
+      118
+    ],
+    "rmse": [
+      0.4606,
+      0.456,
+      0.4491,
+      0.4407,
+      0.4358,
+      0.4277,
+      0.4248,
+      0.4229,
+      0.4197,
+      0.4157,
+      0.4139,
+      0.4123,
+      0.4108,
+      0.4068,
+      0.4064,
+      0.4049,
+      0.4028,
+      0.4008,
+      0.3999,
+      0.3995,
+      0.3988,
+      0.398,
+      0.3971,
+      0.3963,
+      0.3961,
+      0.3959,
+      0.3958,
+      0.3957,
+      0.3956,
+      0.3954,
+      0.3952,
+      0.3951,
+      0.3951,
+      0.3951,
+      0.3951,
+      0.3951,
+      0.3951
+    ]
+  },
+  "top_mi": {
+    "city": 0.329,
+    "cleaning_fee_log": 0.292,
+    "country": 0.28,
+    "city_pop_log": 0.183,
+    "baths": 0.167,
+    "guests": 0.166,
+    "bedrooms": 0.146,
+    "beds": 0.135,
+    "baths_per_bedroom": 0.106,
+    "guests_per_bedroom": 0.072
+  },
+  "top_rfe_rf": {
+    "city": 0.283,
+    "cleaning_fee_log": 0.112,
+    "country": 0.106,
+    "baths": 0.09,
+    "guests": 0.09,
+    "bedrooms": 0.06,
+    "beds": 0.014,
+    "reviews_log": 0.014
+  },
+  "dropped_examples": [
+    "cancel_grp_Other",
+    "cancel_grp_Strict",
+    "superhost_no",
+    "superhost_yes",
+    "instant_book_no",
+    "instant_book_yes",
+    "instant_book_nan",
+    "professional_management_no",
+    "professional_management_yes",
+    "professional_management_nan",
+    "geographic_zone_Africa",
+    "geographic_zone_Asia Pacific",
+    "geographic_zone_Europe",
+    "geographic_zone_Latin America",
+    "geographic_zone_Middle East"
+  ],
+  "best_params": {
+    "Ridge": {
+      "m__alpha": 10.0
+    },
+    "SVR (RBF)": {
+      "m__C": 10,
+      "m__epsilon": 0.2,
+      "m__gamma": 0.003
+    },
+    "Random Forest": {
+      "n_estimators": 150,
+      "min_samples_leaf": 1,
+      "max_samples": 0.7,
+      "max_features": 0.33,
+      "max_depth": 24
+    },
+    "HistGradientBoosting": {
+      "m__l2_regularization": 1,
+      "m__learning_rate": 0.07720624216189412,
+      "m__max_features": 1.0,
+      "m__max_iter": 700,
+      "m__max_leaf_nodes": 63,
+      "m__min_samples_leaf": 100
+    }
+  },
+  "tune_secs": {
+    "Ridge": 35,
+    "SVR (RBF)": 123,
+    "Random Forest": 45,
+    "HistGradientBoosting": 158
+  },
+  "tuning_gain": {
+    "HistGradientBoosting": {
+      "RMSE untuned": 0.3504,
+      "RMSE tuned": 0.3226,
+      "R2 untuned": 0.8357,
+      "R2 tuned": 0.8607,
+      "RMSE gain %": 7.9252
+    },
+    "Linear Regression": {
+      "RMSE untuned": 0.3963,
+      "RMSE tuned": 0.3963,
+      "R2 untuned": 0.7898,
+      "R2 tuned": 0.7898,
+      "RMSE gain %": 0.0
+    },
+    "Random Forest": {
+      "RMSE untuned": 0.3636,
+      "RMSE tuned": 0.359,
+      "R2 untuned": 0.823,
+      "R2 tuned": 0.8274,
+      "RMSE gain %": 1.2502
+    },
+    "Ridge": {
+      "RMSE untuned": 0.3963,
+      "RMSE tuned": 0.3963,
+      "R2 untuned": 0.7898,
+      "R2 tuned": 0.7898,
+      "RMSE gain %": 0.0
+    },
+    "SVR (RBF)": {
+      "RMSE untuned": 0.3844,
+      "RMSE tuned": 0.3794,
+      "R2 untuned": 0.8011,
+      "R2 tuned": 0.8063,
+      "RMSE gain %": 1.3046
+    }
+  },
+  "cv_tuned": {
+    "Linear Regression": {
+      "RMSE": 0.3963,
+      "MAE": 0.2995,
+      "R2": 0.7898,
+      "overfit_gap": 0.0029
+    },
+    "Ridge": {
+      "RMSE": 0.3963,
+      "MAE": 0.2994,
+      "R2": 0.7898,
+      "overfit_gap": 0.0029
+    },
+    "SVR (RBF)": {
+      "RMSE": 0.3794,
+      "MAE": 0.2835,
+      "R2": 0.8063,
+      "overfit_gap": 0.0761
+    },
+    "Random Forest": {
+      "RMSE": 0.359,
+      "MAE": 0.266,
+      "R2": 0.8274,
+      "overfit_gap": 0.122
+    },
+    "HistGradientBoosting": {
+      "RMSE": 0.3226,
+      "MAE": 0.2395,
+      "R2": 0.8607,
+      "overfit_gap": 0.0839
+    }
+  },
+  "sig_tests": [
+    {
+      "A": "HistGradientBoosting",
+      "B": "Random Forest",
+      "mean RMSE diff (A-B)": -0.035377,
+      "t": -24.28614,
+      "p-value": 0.0
+    },
+    {
+      "A": "HistGradientBoosting",
+      "B": "Ridge",
+      "mean RMSE diff (A-B)": -0.072935,
+      "t": -63.593539,
+      "p-value": 0.0
+    },
+    {
+      "A": "Random Forest",
+      "B": "Ridge",
+      "mean RMSE diff (A-B)": -0.037559,
+      "t": -25.983494,
+      "p-value": 0.0
+    }
+  ],
+  "best_model": "HistGradientBoosting",
+  "holdout": {
+    "Dummy (median)": {
+      "RMSE (log)": 0.876,
+      "MAE (log)": 0.7066,
+      "R2 (log)": -0.0004,
+      "MAE (USD)": 94.3862,
+      "RMSE (USD)": 199.0916,
+      "MdAPE %": 56.3123,
+      "within \u00b120 %": 16.7032,
+      "within \u00b130 %": 25.3154
+    },
+    "Linear Regression": {
+      "RMSE (log)": 0.4005,
+      "MAE (log)": 0.3017,
+      "R2 (log)": 0.7909,
+      "MAE (USD)": 46.6053,
+      "RMSE (USD)": 110.123,
+      "MdAPE %": 24.1548,
+      "within \u00b120 %": 42.6233,
+      "within \u00b130 %": 59.3265
+    },
+    "Ridge": {
+      "RMSE (log)": 0.4005,
+      "MAE (log)": 0.3017,
+      "R2 (log)": 0.7909,
+      "MAE (USD)": 46.6088,
+      "RMSE (USD)": 110.1674,
+      "MdAPE %": 24.1504,
+      "within \u00b120 %": 42.665,
+      "within \u00b130 %": 59.2847
+    },
+    "SVR (RBF)": {
+      "RMSE (log)": 0.3779,
+      "MAE (log)": 0.2837,
+      "R2 (log)": 0.8138,
+      "MAE (USD)": 43.826,
+      "RMSE (USD)": 107.2092,
+      "MdAPE %": 22.3604,
+      "within \u00b120 %": 45.1152,
+      "within \u00b130 %": 63.0591
+    },
+    "Random Forest": {
+      "RMSE (log)": 0.3522,
+      "MAE (log)": 0.2601,
+      "R2 (log)": 0.8383,
+      "MAE (USD)": 40.8586,
+      "RMSE (USD)": 100.8113,
+      "MdAPE %": 20.2915,
+      "within \u00b120 %": 49.5152,
+      "within \u00b130 %": 67.0837
+    },
+    "HistGradientBoosting": {
+      "RMSE (log)": 0.3245,
+      "MAE (log)": 0.24,
+      "R2 (log)": 0.8627,
+      "MAE (USD)": 37.6604,
+      "RMSE (USD)": 91.1968,
+      "MdAPE %": 18.7695,
+      "within \u00b120 %": 52.664,
+      "within \u00b130 %": 70.6704
+    }
+  },
+  "resid_skew": 0.46920394611675903,
+  "bias_decile1": -0.23803158778406083,
+  "bias_decile10": 0.2611552556386279,
+  "learning_curve": {
+    "sizes": [
+      2557,
+      6393,
+      12786,
+      19179,
+      25573
+    ],
+    "val_r2": [
+      0.7815,
+      0.8142,
+      0.8369,
+      0.8493,
+      0.8559
+    ],
+    "train_r2": [
+      0.9115,
+      0.9273,
+      0.9421,
+      0.9446,
+      0.9509
+    ]
+  },
+  "unseen_country": {
+    "Ridge": {
+      "R2 random CV": 0.7898,
+      "R2 unseen-country CV": 0.5061,
+      "RMSE random": 0.3963,
+      "RMSE unseen-country": 0.582,
+      "R2 drop": 0.2837
+    },
+    "HistGradientBoosting": {
+      "R2 random CV": 0.8607,
+      "R2 unseen-country CV": 0.5524,
+      "RMSE random": 0.3226,
+      "RMSE unseen-country": 0.5549,
+      "R2 drop": 0.3083
+    }
+  },
+  "by_zone": {
+    "Northern America": {
+      "n": 1795.0,
+      "MdAPE %": 16.932,
+      "mean residual (log)": 0.005,
+      "MAE log": 0.218
+    },
+    "Europe": {
+      "n": 1786.0,
+      "MdAPE %": 17.878,
+      "mean residual (log)": 0.012,
+      "MAE log": 0.228
+    },
+    "Middle East": {
+      "n": 1310.0,
+      "MdAPE %": 18.508,
+      "mean residual (log)": -0.003,
+      "MAE log": 0.239
+    },
+    "Asia Pacific": {
+      "n": 1645.0,
+      "MdAPE %": 18.739,
+      "mean residual (log)": 0.008,
+      "MAE log": 0.236
+    },
+    "Latin America": {
+      "n": 1608.0,
+      "MdAPE %": 19.645,
+      "mean residual (log)": -0.003,
+      "MAE log": 0.254
+    },
+    "Africa": {
+      "n": 1447.0,
+      "MdAPE %": 21.427,
+      "mean residual (log)": -0.002,
+      "MAE log": 0.272
+    }
+  },
+  "by_room": {
+    "entire_home": {
+      "n": 7720.0,
+      "MdAPE %": 18.617,
+      "mean residual (log)": 0.009,
+      "MAE log": 0.236
+    },
+    "hotel_room": {
+      "n": 77.0,
+      "MdAPE %": 20.964,
+      "mean residual (log)": -0.041,
+      "MAE log": 0.294
+    },
+    "private_room": {
+      "n": 1754.0,
+      "MdAPE %": 19.287,
+      "mean residual (log)": -0.014,
+      "MAE log": 0.251
+    },
+    "shared_room": {
+      "n": 40.0,
+      "MdAPE %": 29.705,
+      "mean residual (log)": -0.238,
+      "MAE log": 0.328
+    }
+  },
+  "worst_countries": {
+    "Ghana": {
+      "n": 50.0,
+      "MdAPE %": 24.06,
+      "mean residual (log)": -0.05,
+      "MAE log": 0.27
+    },
+    "Costa Rica": {
+      "n": 44.0,
+      "MdAPE %": 25.28,
+      "mean residual (log)": -0.0,
+      "MAE log": 0.31
+    },
+    "Cambodia": {
+      "n": 33.0,
+      "MdAPE %": 26.98,
+      "mean residual (log)": -0.02,
+      "MAE log": 0.34
+    }
+  },
+  "best_countries": {
+    "India": {
+      "n": 182.0,
+      "MdAPE %": 10.41,
+      "mean residual (log)": -0.02,
+      "MAE log": 0.12
+    },
+    "Chile": {
+      "n": 71.0,
+      "MdAPE %": 11.91,
+      "mean residual (log)": -0.01,
+      "MAE log": 0.15
+    },
+    "Uganda": {
+      "n": 30.0,
+      "MdAPE %": 12.41,
+      "mean residual (log)": -0.03,
+      "MAE log": 0.15
+    }
+  },
+  "intervals": {
+    "quantile_cov": 0.8362006047336045,
+    "conformal_cov": 0.8964654363465749,
+    "conformal_factor": 1.658783558094602,
+    "coverage_by_zone": {
+      "Africa": 0.862,
+      "Asia Pacific": 0.906,
+      "Europe": 0.908,
+      "Latin America": 0.876,
+      "Middle East": 0.902,
+      "Northern America": 0.919
+    }
+  },
+  "leakage": {
+    "Honest model (listing attributes only)": {
+      "R2": 0.8617,
+      "RMSE": 0.3257,
+      "MAE": 0.241
+    },
+    "+ last-90-day average rate (LEAKY)": {
+      "R2": 0.9758,
+      "RMSE": 0.1364,
+      "MAE": 0.0878
+    },
+    "+ RevPAR = rate \u00d7 occupancy (LEAKY)": {
+      "R2": 0.8902,
+      "RMSE": 0.2901,
+      "MAE": 0.2158
+    }
+  },
+  "outlier_sensitivity": {
+    "all rows": {
+      "R2": 0.8627,
+      "MAE (log)": 0.24
+    },
+    "without top-1% prices": {
+      "R2": 0.8567,
+      "MAE (log)": 0.2445
+    }
+  },
+  "perm_importance_top": {
+    "city": 0.2438,
+    "guests": 0.0902,
+    "cleaning_fee_log": 0.0612,
+    "rating_value": 0.0486,
+    "country": 0.0439,
+    "baths": 0.0425,
+    "amenities": 0.0375,
+    "bedrooms": 0.0356,
+    "min_nights_log": 0.0271,
+    "rating_overall": 0.0246
+  },
+  "privacy": {
+    "4": {
+      "\u2248 resolution": "11 m",
+      "% listings unique (k=1)": 88.42,
+      "% listings in groups k<5": 97.7
+    },
+    "3": {
+      "\u2248 resolution": "110 m",
+      "% listings unique (k=1)": 62.86,
+      "% listings in groups k<5": 90.74
+    },
+    "2": {
+      "\u2248 resolution": "1.1 km",
+      "% listings unique (k=1)": 10.67,
+      "% listings in groups k<5": 31.12
+    },
+    "1": {
+      "\u2248 resolution": "11 km",
+      "% listings unique (k=1)": 0.49,
+      "% listings in groups k<5": 1.93
+    }
+  },
+  "privacy_utility": {
+    "exact distance (as used)": {
+      "R2": 0.8627,
+      "MAE (log)": 0.24
+    },
+    "distance rounded to 1 km": {
+      "R2": 0.8635,
+      "MAE (log)": 0.2385
+    },
+    "distance rounded to 5 km": {
+      "R2": 0.8629,
+      "MAE (log)": 0.2395
+    },
+    "distance removed": {
+      "R2": 0.8606,
+      "MAE (log)": 0.2424
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "seed": 42,
+    "quick_mode": false
+  }
+}

@@ -1,0 +1,7 @@
+feature set,n_features,RMSE,MAE,R2
+All features,118,0.35117,0.26363,0.8349
+RFE-Ridge optimum (k=118),118,0.35117,0.26363,0.8349
+RFE-Ridge compact (k=70),70,0.41061,0.31427,0.77428
+RFE-RandomForest (k=70),70,0.35291,0.26507,0.83326
+Mutual-information top-70,70,0.3517,0.26417,0.8344
+Top-20 by MI,20,0.40272,0.30531,0.78286

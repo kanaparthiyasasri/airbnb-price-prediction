@@ -1,0 +1,5 @@
+room,n,MdAPE %,mean residual (log),MAE log
+entire_home,7720.0,18.6173,0.0091,0.2364
+hotel_room,77.0,20.964,-0.0411,0.2942
+private_room,1754.0,19.2868,-0.014,0.2514
+shared_room,40.0,29.7046,-0.2382,0.3276

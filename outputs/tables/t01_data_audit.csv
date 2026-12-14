@@ -1,0 +1,9 @@
+check,count
+exact duplicate rows,0
+rows with impossible cancellation_policy (column-shifted),6
+rows with an invalid room_type / region (more column-shifted rows),4
+"rating_overall outside [0,5]",0
+bedrooms < 0 or > 20,2
+target <= 0,0
+target missing,0
+unique hosts (privacy exposure),31358

@@ -1,0 +1,5 @@
+variant,R2,MAE (log)
+exact distance (as used),0.86269,0.23995
+distance rounded to 1 km,0.86347,0.23851
+distance rounded to 5 km,0.86293,0.23949
+distance removed,0.86057,0.24238
